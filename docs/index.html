@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dokumentasi Notes API — REST API untuk mengelola catatan, dibangun dengan FastAPI dan SQLite.">
+  <title>Notes API — Dokumentasi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --method-get: #0284c7;
+      --method-post: #16a34a;
+      --method-patch: #d97706;
+      --method-delete: #dc2626;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--card);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--bg), var(--bg-soft));
+      color: #fff;
+      padding: 3rem 1.5rem;
+    }
+    header .inner { max-width: 900px; margin: 0 auto; }
+    header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    header p { margin: 0; color: #cbd5e1; max-width: 60ch; }
+    .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badges span {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+    p { color: var(--muted); }
+    a { color: var(--accent-dark); }
+    code {
+      background: #eef2f6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    .endpoint {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .endpoint__head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: #fbfdff;
+    }
+    .endpoint__method {
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+    .get { background: var(--method-get); }
+    .post { background: var(--method-post); }
+    .patch { background: var(--method-patch); }
+    .delete { background: var(--method-delete); }
+    .endpoint__path {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-weight: 600;
+    }
+    .endpoint__body { padding: 1rem; }
+    .endpoint__body p { margin-top: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th { background: #f1f5f9; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>Notes API</h1>
+      <p>
+        REST API untuk mengelola catatan, dibangun dengan FastAPI dan SQLite.
+        CRUD penuh, pencarian, paginasi, dan validasi — lengkap dengan test
+        otomatis dan CI.
+      </p>
+      <div class="badges">
+        <span>Python 3.10+</span>
+        <span>FastAPI</span>
+        <span>SQLAlchemy</span>
+        <span>SQLite</span>
+        <span>26 test</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Mulai cepat</h2>
+      <pre><code>git clone https://github.com/muhammaddani/notes-api.git
+cd notes-api
+python tasks.py install
+python tasks.py run</code></pre>
+      <p>
+        Server berjalan di <code>http://127.0.0.1:8000</code>. Dokumentasi
+        interaktif tersedia di <code>/docs</code> (Swagger UI) dan
+        <code>/redoc</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Endpoint</h2>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method get">GET</span>
+          <span class="endpoint__path">/</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Info dasar API.</p>
+          <pre><code>{
+  "name": "Notes API",
+  "version": "1.0.0",
+  "docs": "/docs"
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method get">GET</span>
+          <span class="endpoint__path">/health</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Cek kesehatan service.</p>
+          <pre><code>{ "status": "ok" }</code></pre>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method get">GET</span>
+          <span class="endpoint__path">/notes</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Daftar catatan. Mendukung pencarian dan paginasi.</p>
+          <table>
+            <tr><th>Parameter</th><th>Tipe</th><th>Keterangan</th></tr>
+            <tr><td><code>search</code></td><td>teks</td><td>Kata kunci (judul &amp; isi)</td></tr>
+            <tr><td><code>limit</code></td><td>angka</td><td>1–100, default 50</td></tr>
+            <tr><td><code>offset</code></td><td>angka</td><td>≥ 0, default 0</td></tr>
+          </table>
+          <pre><code>curl "http://127.0.0.1:8000/notes?search=kopi&amp;limit=10"</code></pre>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method post">POST</span>
+          <span class="endpoint__path">/notes</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Buat catatan baru. Mengembalikan <code>201 Created</code>.</p>
+          <pre><code>curl -X POST http://127.0.0.1:8000/notes \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Belanja", "content": "Kopi dan teh"}'</code></pre>
+          <p>Respons:</p>
+          <pre><code>{
+  "title": "Belanja",
+  "content": "Kopi dan teh",
+  "completed": false,
+  "id": 1,
+  "created_at": "2026-11-23T10:22:04.616048",
+  "updated_at": "2026-11-23T10:22:04.616048"
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method get">GET</span>
+          <span class="endpoint__path">/notes/{id}</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Ambil satu catatan. Mengembalikan <code>404</code> jika tidak ada.</p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method patch">PATCH</span>
+          <span class="endpoint__path">/notes/{id}</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Perbarui sebagian field. Hanya field yang dikirim yang berubah.</p>
+          <pre><code>curl -X PATCH http://127.0.0.1:8000/notes/1 \
+  -H "Content-Type: application/json" \
+  -d '{"completed": true}'</code></pre>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint__head">
+          <span class="endpoint__method delete">DELETE</span>
+          <span class="endpoint__path">/notes/{id}</span>
+        </div>
+        <div class="endpoint__body">
+          <p>Hapus catatan. Mengembalikan <code>204 No Content</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Validasi</h2>
+      <ul>
+        <li><code>title</code> wajib, tidak boleh hanya spasi, maksimal 200 karakter.</li>
+        <li><code>content</code> opsional, maksimal 10.000 karakter.</li>
+        <li><code>completed</code> bernilai benar/salah, default salah.</li>
+      </ul>
+      <p>Input yang tidak valid mendapat respons <code>422</code> beserta penjelasannya.</p>
+    </section>
+
+    <section>
+      <h2>Menjalankan test</h2>
+      <pre><code>python tasks.py test</code></pre>
+      <p>Test menggunakan database in-memory, jadi cepat dan tidak mengganggu data nyata.</p>
+    </section>
+  </main>
+
+  <footer>
+    Notes API &copy; 2026 Muhammad Dani Noar — MIT License.
+    <a href="https://github.com/muhammaddani/notes-api">Lihat di GitHub</a>.
+  </footer>
+</body>
+</html>

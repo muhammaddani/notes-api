@@ -5,6 +5,16 @@ Semua perubahan penting pada proyek ini didokumentasikan di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan proyek ini
 menganut [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-11-23
+
+### Ditambahkan
+- **Autentikasi API key** opsional untuk operasi tulis (POST/PATCH/DELETE).
+- **Dukungan Docker**: `Dockerfile` dan `docker-compose.yml` (API + PostgreSQL).
+- **Dukungan PostgreSQL** melalui `DATABASE_URL` (driver `psycopg`).
+- **Situs dokumentasi statis** di folder `docs/`.
+- **Pratinjau** (screenshot) di README.
+- 9 test tambahan untuk autentikasi (total 35 test).
+
 ## [1.0.0] - 2026-11-23
 
 ### Ditambahkan

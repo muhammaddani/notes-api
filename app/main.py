@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from . import crud, schemas
 from .database import Base, engine, get_db
+from .security import require_api_key
 
 
 @asynccontextmanager
@@ -61,6 +62,7 @@ def list_notes(
     response_model=schemas.NoteRead,
     status_code=status.HTTP_201_CREATED,
     tags=["notes"],
+    dependencies=[Depends(require_api_key)],
 )
 def create_note(payload: schemas.NoteCreate, db: DbSession) -> schemas.NoteRead:
     """Buat catatan baru."""
@@ -79,7 +81,12 @@ def get_note(note_id: int, db: DbSession) -> schemas.NoteRead:
     return note
 
 
-@app.patch("/notes/{note_id}", response_model=schemas.NoteRead, tags=["notes"])
+@app.patch(
+    "/notes/{note_id}",
+    response_model=schemas.NoteRead,
+    tags=["notes"],
+    dependencies=[Depends(require_api_key)],
+)
 def update_note(
     note_id: int, payload: schemas.NoteUpdate, db: DbSession
 ) -> schemas.NoteRead:
@@ -97,6 +104,7 @@ def update_note(
     "/notes/{note_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["notes"],
+    dependencies=[Depends(require_api_key)],
 )
 def delete_note(note_id: int, db: DbSession) -> None:
     """Hapus catatan."""

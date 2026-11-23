@@ -1,0 +1,38 @@
+# docker-compose.yml untuk Notes API
+# Menjalankan API dan PostgreSQL bersama-sama.
+#
+# Cara pakai:
+#   docker compose up --build
+# Lalu buka http://127.0.0.1:8000/docs
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: notes
+      POSTGRES_PASSWORD: notes
+      POSTGRES_DB: notes
+    ports:
+      - "5432:5432"
+    volumes:
+      - notes_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://notes:notes@db:5432/notes
+      # Ganti dengan kunci rahasia milikmu, atau hapus untuk mode terbuka.
+      API_KEY: ${API_KEY:-dev-key-change-me}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  notes_data:

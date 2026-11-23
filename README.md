@@ -12,6 +12,12 @@ input, pencarian, dan dokumentasi API otomatis.
 Proyek ini dibuat sebagai contoh kerja backend yang realistis: struktur rapi,
 test menyeluruh, dan CI otomatis.
 
+## Pratinjau
+
+![Dokumentasi Notes API](assets/preview.png)
+
+> Dokumentasi interaktif juga tersedia langsung saat server berjalan, di `/docs`.
+
 ## Fitur
 
 - CRUD penuh: buat, baca, perbarui, hapus catatan
@@ -20,8 +26,11 @@ test menyeluruh, dan CI otomatis.
 - Daftar dengan paginasi (`limit` / `offset`)
 - Penandaan catatan sebagai selesai / belum selesai
 - Dokumentasi API otomatis di `/docs` (Swagger UI) dan `/redoc`
+- **Autentikasi API key** opsional untuk operasi tulis (POST/PATCH/DELETE)
 - Test menyeluruh dengan `pytest` dan `TestClient`
 - Database terpisah untuk test (tidak mengganggu data nyata)
+- **Dukungan Docker** dan PostgreSQL (`docker-compose.yml`)
+- **Situs dokumentasi** statis di folder `docs/`
 - CI GitHub Actions pada Python 3.10–3.12
 
 ## Kebutuhan
@@ -51,6 +60,50 @@ python tasks.py run
 Server berjalan di `http://127.0.0.1:8000`. Buka
 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) untuk mencoba API
 langsung dari browser.
+
+## Menjalankan dengan Docker
+
+Cara termudah menjalankan API beserta PostgreSQL:
+
+```bash
+docker compose up --build
+```
+
+Lalu buka [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Health
+check tersedia di `/health`.
+
+Hentikan dengan `Ctrl+C`, atau `docker compose down` (tambahkan `-v` untuk
+menghapus data database).
+
+## Autentikasi
+
+Operasi tulis (POST/PATCH/DELETE) dapat dilindungi dengan API key. Set
+environment variable `API_KEY` sebelum menjalankan server:
+
+```bash
+# Linux / macOS
+export API_KEY="kunci-rahasia-milikmu"
+python tasks.py run
+```
+
+```powershell
+# Windows PowerShell
+$env:API_KEY = "kunci-rahasia-milikmu"
+python tasks.py run
+```
+
+Lalu sertakan header `X-API-Key` pada setiap operasi tulis:
+
+```bash
+curl -X POST http://127.0.0.1:8000/notes \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: kunci-rahasia-milikmu" \
+  -d '{"title": "Belanja"}'
+```
+
+**Catatan:** jika `API_KEY` tidak diset, server berjalan dalam mode
+pengembangan (tanpa autentikasi) untuk memudahkan mencoba. Operasi baca (GET)
+selalu terbuka.
 
 ## Contoh penggunaan
 
@@ -82,10 +135,10 @@ curl -X DELETE http://127.0.0.1:8000/notes/1
 | GET    | `/`           | Info API                            |
 | GET    | `/health`     | Cek kesehatan service               |
 | GET    | `/notes`      | Daftar catatan (dukung `search`, `limit`, `offset`) |
-| POST   | `/notes`      | Buat catatan baru                   |
+| POST   | `/notes`      | Buat catatan baru (butuh API key bila aktif) |
 | GET    | `/notes/{id}` | Ambil satu catatan                  |
-| PATCH  | `/notes/{id}` | Perbarui sebagian field             |
-| DELETE | `/notes/{id}` | Hapus catatan                       |
+| PATCH  | `/notes/{id}` | Perbarui sebagian field (butuh API key bila aktif) |
+| DELETE | `/notes/{id}` | Hapus catatan (butuh API key bila aktif) |
 
 ## Menjalankan test
 
@@ -103,11 +156,20 @@ notes-api/
 │   ├── models.py        # model SQLAlchemy
 │   ├── schemas.py       # skema Pydantic (validasi)
 │   ├── database.py      # konfigurasi database
-│   └── crud.py          # logika akses data
+│   ├── crud.py          # logika akses data
+│   └── security.py      # autentikasi API key
 ├── tests/
-│   └── test_notes.py    # test endpoint
+│   ├── conftest.py          # fixture bersama
+│   ├── test_notes.py        # test endpoint CRUD
+│   └── test_auth.py         # test autentikasi
+├── docs/
+│   └── index.html       # situs dokumentasi statis
+├── assets/
+│   └── preview.png      # pratinjau untuk README
 ├── .github/workflows/
 │   └── ci.yml           # CI: jalankan test di setiap push
+├── Dockerfile           # image untuk aplikasi
+├── docker-compose.yml   # API + PostgreSQL
 ├── tasks.py             # tugas lintas-platform
 ├── Makefile             # alternatif GNU make
 ├── requirements.txt
